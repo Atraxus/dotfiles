@@ -1,0 +1,59 @@
+# Palettes for the light/dark switch. Every themed app is rendered from these
+# values (see .chezmoitemplates/); `theme` (~/.local/bin/theme) picks one at runtime.
+
+[themes.dark]
+# Neon palette matched to the moon wallpaper
+wallpaper       = "~/Pictures/wallpaper/desktop-bg.png"
+lock_wallpaper  = "~/Pictures/wallpaper/login-bg.png"
+gtk_theme       = "adw-gtk3-dark"
+bg              = "#0e002e"
+surface         = "#101349"
+border          = "#163e71"
+primary         = "#2cc2df"
+accent          = "#7cdcfb"
+accent_text     = "#7cdcfb"   # accent for text (fastfetch keys); same as accent on dark
+text            = "#ccf7fd"
+text_dim        = "rgba(204, 247, 253, 0.55)"
+warning         = "#e67227"
+bar_bg          = "transparent"
+inactive_border = "rgba(595959aa)"
+shadow          = "rgba(1a1a1aee)"
+selection       = "#163e71"
+# Terminal see-through + compositor blur (Hyprland blurs anything translucent)
+term_opacity    = 0.9
+blur            = false
+blur_size       = 3
+blur_passes     = 1
+
+[themes.dark.ansi]
+normal = ["#1a1446", "#ff4f7b", "#3ee6a6", "#ffc85c", "#4d8dff", "#c77dff", "#2cc2df", "#ccf7fd"]
+bright = ["#4a4a7a", "#ff7a9c", "#7cf5c4", "#ffdd8f", "#7fb0ff", "#dba8ff", "#7cdcfb", "#ffffff"]
+
+[themes.light]
+# Soft pastel palette matched to the cherry-blossom wallpaper; plum text on
+# warm paper keeps contrast high enough for long reading without pure black/white
+wallpaper       = "~/Pictures/wallpaper/desktop-bg-light.jpg"
+lock_wallpaper  = "~/Pictures/wallpaper/desktop-bg-light.jpg"
+gtk_theme       = "adw-gtk3"
+bg              = "#fbf6f2"
+surface         = "#f3e7ec"
+border          = "#e2cbd8"
+primary         = "#c4728f"
+accent          = "#5a9aa6"
+accent_text     = "#3a8590"   # deeper teal: accent is too faint for text on paper
+text            = "#4b3f55"
+text_dim        = "rgba(75, 63, 85, 0.55)"
+warning         = "#d0884a"
+bar_bg          = "rgba(251, 246, 242, 0.85)"
+inactive_border = "rgba(d8c8d2aa)"
+shadow          = "rgba(4b3f5533)"
+selection       = "#ead7e1"
+# The blossom wallpaper is busy: a moderate blur behind the terminal keeps text readable
+term_opacity    = 0.9
+blur            = true
+blur_size       = 5
+blur_passes     = 2
+
+[themes.light.ansi]
+normal = ["#4b3f55", "#c0566f", "#3f7a5a", "#94681e", "#4a72a8", "#9a5fa0", "#3a8590", "#e8dde4"]
+bright = ["#8a7f93", "#d4718a", "#6aa383", "#c29445", "#6b8fc2", "#b37bb8", "#58a2ab", "#f5eef2"]

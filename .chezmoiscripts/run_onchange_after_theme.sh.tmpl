@@ -1,0 +1,6 @@
+#!/bin/sh
+# Re-applies the current light/dark mode whenever a palette or the switcher changes,
+# and creates the active-theme symlinks on a fresh machine.
+# themes.toml hash: {{ include ".chezmoidata/themes.toml" | sha256sum }}
+# theme script hash: {{ include "dot_local/bin/executable_theme" | sha256sum }}
+exec "$HOME/.local/bin/theme" apply

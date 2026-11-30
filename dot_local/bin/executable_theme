@@ -1,0 +1,61 @@
+#!/bin/sh
+# theme — switch the desktop between light and dark.
+#
+#   theme            toggle
+#   theme dark|light switch to that mode
+#   theme apply      re-apply the saved mode and reload running apps
+#   theme sync       re-apply the saved mode without touching running apps
+#   theme get        print the saved mode
+#
+# Palettes live in .chezmoidata/themes.toml in the dotfiles repo; chezmoi renders
+# a *-dark and *-light file per app, and this script points the active symlinks at one.
+set -eu
+
+state="${XDG_STATE_HOME:-$HOME/.local/state}/theme"
+cfg="${XDG_CONFIG_HOME:-$HOME/.config}"
+
+saved=$(cat "$state" 2>/dev/null || true)
+case "$saved" in light|dark) ;; *) saved=dark ;; esac
+
+reload=1
+case "${1:-toggle}" in
+    toggle)  if [ "$saved" = dark ]; then mode=light; else mode=dark; fi ;;
+    dark|light) mode=$1 ;;
+    apply)   mode=$saved ;;
+    sync)    mode=$saved; reload=0 ;;
+    get)     echo "$saved"; exit 0 ;;
+    *)       echo "usage: theme [dark|light|toggle|apply|sync|get]" >&2; exit 2 ;;
+esac
+
+mkdir -p "$(dirname "$state")"
+echo "$mode" > "$state"
+
+# Point each app's active file at the variant for this mode
+link() { if [ -e "$1/$2" ]; then ln -sfn "$2" "$1/$3"; fi; }
+link "$cfg/waybar"    "colors-$mode.css"     colors.css
+link "$cfg/hypr"      "colors-$mode.conf"    colors.conf
+link "$cfg/hypr"      "hyprpaper-$mode.conf" hyprpaper.conf
+link "$cfg/alacritty" "colors-$mode.toml"    colors.toml
+link "$cfg/wofi"      "style-$mode.css"      style.css
+link "$cfg/wlogout"   "style-$mode.css"      style.css
+link "$cfg/fastfetch" "config-$mode.jsonc"   config.jsonc
+# hyprland.lua, nvim and fish read $state directly
+
+# GTK apps and anything that follows the portal color-scheme (Firefox, Electron, ...)
+if command -v gsettings >/dev/null; then
+    if [ "$mode" = dark ]; then gtk=adw-gtk3-dark; else gtk=adw-gtk3; fi
+    gsettings set org.gnome.desktop.interface color-scheme "prefer-$mode" || true
+    gsettings set org.gnome.desktop.interface gtk-theme "$gtk" || true
+fi
+
+[ "$reload" = 1 ] || exit 0
+
+# Tell running apps; each step is a no-op when the app isn't running
+pkill -SIGUSR2 -x waybar 2>/dev/null || true             # waybar: reload style
+pkill -USR1 -x nvim 2>/dev/null || true                  # nvim: Signal autocmd in colorscheme.lua
+if [ -e "$cfg/alacritty/alacritty.toml" ]; then touch "$cfg/alacritty/alacritty.toml"; fi   # nudge live reload
+if [ -n "${HYPRLAND_INSTANCE_SIGNATURE:-}" ]; then
+    hyprctl reload >/dev/null || true                    # borders/shadow
+    pkill -x hyprpaper 2>/dev/null || true               # wallpaper: restart with the new config
+    setsid -f hyprpaper >/dev/null 2>&1 </dev/null
+fi

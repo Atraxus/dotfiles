@@ -1,12 +1,5 @@
-/* Desktop palette (moon wallpaper) */
-@define-color bg        #0e002e;
-@define-color surface   #101349;
-@define-color border    #163e71;
-@define-color primary   #2cc2df;
-@define-color accent    #7cdcfb;
-@define-color text      #ccf7fd;
-@define-color text-dim  rgba(204, 247, 253, 0.55);
-@define-color warning   #e67227;
+/* Palette: colors.css -> colors-{dark,light}.css, switched by `theme` */
+@import "colors.css";
 
 * {
     border: none;
@@ -17,7 +10,7 @@
 }
 
 window#waybar {
-    background: transparent;
+    background: @bar-bg;
     color: @text;
 }
 

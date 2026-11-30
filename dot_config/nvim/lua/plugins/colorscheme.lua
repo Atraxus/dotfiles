@@ -1,34 +1,37 @@
 -- ~/.config/nvim/lua/plugins/colorscheme.lua
--- return {
---   {
---     "catppuccin/nvim",
---     name = "catppuccin",
---     priority = 1000,
---     config = function()
---       vim.cmd.colorscheme("catppuccin-mocha")
---     end,
---   },
--- }
+-- Follows the desktop light/dark mode written by ~/.local/bin/theme.
+-- Running instances switch when `theme` sends them SIGUSR1.
+
+local function apply_theme()
+  local mode = "dark"
+  local f = io.open(vim.fn.expand("~/.local/state/theme"), "r")
+  if f then
+    mode = f:read("l") == "light" and "light" or "dark"
+    f:close()
+  end
+  vim.o.background = mode
+  vim.cmd.colorscheme("catppuccin") -- latte for light, mocha for dark
+end
 
 return {
   {
-    -- "ellisonleao/gruvbox.nvim",
     "catppuccin/nvim",
+    name = "catppuccin",
     priority = 1000,
     lazy = false,
-    config = function()
-      vim.cmd("colorscheme catppuccin")
-
-      -- -- Transparent background
-      -- vim.api.nvim_set_hl(0, "Normal",       { bg = "none" })
-      -- vim.api.nvim_set_hl(0, "NormalNC",     { bg = "none" })
-      -- vim.api.nvim_set_hl(0, "NormalFloat",  { bg = "none" })
-      -- vim.api.nvim_set_hl(0, "FloatBorder",  { bg = "none" })
-      -- vim.api.nvim_set_hl(0, "VertSplit",    { bg = "none" })
-      -- vim.api.nvim_set_hl(0, "SignColumn",   { bg = "none" })
-      -- vim.api.nvim_set_hl(0, "StatusLine",   { bg = "none" })
-      -- vim.api.nvim_set_hl(0, "LineNr",       { bg = "none" })
-      -- vim.api.nvim_set_hl(0, "EndOfBuffer",  { bg = "none" })
+    opts = {
+      background = { light = "latte", dark = "mocha" },
+    },
+    config = function(_, opts)
+      require("catppuccin").setup(opts)
+      apply_theme()
+      vim.api.nvim_create_autocmd("Signal", {
+        pattern = "SIGUSR1",
+        callback = function()
+          apply_theme()
+          vim.cmd.redraw({ bang = true })
+        end,
+      })
     end,
-  }
+  },
 }
