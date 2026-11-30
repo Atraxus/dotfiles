@@ -1,0 +1,13 @@
+{{- /* one [Colors:*] group; . = dict bg alt fg + shared foregrounds */ -}}
+BackgroundAlternate={{ template "rgb" .alt }}
+BackgroundNormal={{ template "rgb" .bg }}
+DecorationFocus={{ template "rgb" .p.primary }}
+DecorationHover={{ template "rgb" .p.accent }}
+ForegroundActive={{ template "rgb" .p.primary }}
+ForegroundInactive={{ template "rgb" .p.qt.placeholder }}
+ForegroundLink={{ template "rgb" .p.accent_text }}
+ForegroundNegative={{ template "rgb" (index .p.ansi.normal 1) }}
+ForegroundNeutral={{ template "rgb" (index .p.ansi.normal 3) }}
+ForegroundNormal={{ template "rgb" .fg }}
+ForegroundPositive={{ template "rgb" (index .p.ansi.normal 2) }}
+ForegroundVisited={{ template "rgb" .p.qt.link_visited }}

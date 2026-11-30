@@ -2,13 +2,14 @@
 # values (see .chezmoitemplates/); `theme` (~/.local/bin/theme) picks one at runtime.
 
 [themes.dark]
-# Neon palette matched to the moon wallpaper
+# Neon accents on neutral dark greys
 wallpaper       = "~/Pictures/wallpaper/desktop-bg.png"
 lock_wallpaper  = "~/Pictures/wallpaper/login-bg.png"
 gtk_theme       = "adw-gtk3-dark"
-bg              = "#0e002e"
-surface         = "#101349"
-border          = "#163e71"
+kde_scheme      = "ThemeDark"
+bg              = "#16181c"
+surface         = "#1e2126"
+border          = "#2e333a"
 primary         = "#2cc2df"
 accent          = "#7cdcfb"
 accent_text     = "#7cdcfb"   # accent for text (fastfetch keys); same as accent on dark
@@ -18,16 +19,31 @@ warning         = "#e67227"
 bar_bg          = "transparent"
 inactive_border = "rgba(595959aa)"
 shadow          = "rgba(1a1a1aee)"
-selection       = "#163e71"
+selection       = "#23343b"   # grey with a hint of the cyan accent
 # Terminal see-through + compositor blur (Hyprland blurs anything translucent)
 term_opacity    = 0.9
-blur            = false
-blur_size       = 3
-blur_passes     = 1
+blur            = true
+blur_size       = 5
+blur_passes     = 2
+
+[themes.dark.qt]
+# Qt apps (Dolphin, ...) via qt6ct
+icon_theme     = "breeze-dark"
+window         = "#1e2126"
+base           = "#16181c"
+alt_base       = "#1b1e22"
+light          = "#2e333a"
+midlight       = "#262a30"
+dark           = "#0f1113"
+highlight      = "#2cc2df"
+highlight_text = "#16181c"
+link_visited   = "#c77dff"
+placeholder    = "#7f8a93"
+disabled_text  = "#4f565e"
 
 [themes.dark.ansi]
-normal = ["#1a1446", "#ff4f7b", "#3ee6a6", "#ffc85c", "#4d8dff", "#c77dff", "#2cc2df", "#ccf7fd"]
-bright = ["#4a4a7a", "#ff7a9c", "#7cf5c4", "#ffdd8f", "#7fb0ff", "#dba8ff", "#7cdcfb", "#ffffff"]
+normal = ["#2a2e35", "#ff4f7b", "#3ee6a6", "#ffc85c", "#4d8dff", "#c77dff", "#2cc2df", "#ccf7fd"]
+bright = ["#5c6370", "#ff7a9c", "#7cf5c4", "#ffdd8f", "#7fb0ff", "#dba8ff", "#7cdcfb", "#ffffff"]
 
 [themes.light]
 # Soft pastel palette matched to the cherry-blossom wallpaper; plum text on
@@ -35,6 +51,7 @@ bright = ["#4a4a7a", "#ff7a9c", "#7cf5c4", "#ffdd8f", "#7fb0ff", "#dba8ff", "#7c
 wallpaper       = "~/Pictures/wallpaper/desktop-bg-light.jpg"
 lock_wallpaper  = "~/Pictures/wallpaper/desktop-bg-light.jpg"
 gtk_theme       = "adw-gtk3"
+kde_scheme      = "ThemeLight"
 bg              = "#fbf6f2"
 surface         = "#f3e7ec"
 border          = "#e2cbd8"
@@ -53,6 +70,20 @@ term_opacity    = 0.9
 blur            = true
 blur_size       = 5
 blur_passes     = 2
+
+[themes.light.qt]
+icon_theme     = "breeze"
+window         = "#f3e7ec"
+base           = "#fbf6f2"
+alt_base       = "#f6eef1"
+light          = "#ffffff"
+midlight       = "#f8f0f3"
+dark           = "#c9b3c1"
+highlight      = "#ead7e1"
+highlight_text = "#4b3f55"
+link_visited   = "#9a5fa0"
+placeholder    = "#8a7f93"
+disabled_text  = "#a99db0"
 
 [themes.light.ansi]
 normal = ["#4b3f55", "#c0566f", "#3f7a5a", "#94681e", "#4a72a8", "#9a5fa0", "#3a8590", "#e8dde4"]

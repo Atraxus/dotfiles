@@ -39,7 +39,81 @@ link "$cfg/alacritty" "colors-$mode.toml"    colors.toml
 link "$cfg/wofi"      "style-$mode.css"      style.css
 link "$cfg/wlogout"   "style-$mode.css"      style.css
 link "$cfg/fastfetch" "config-$mode.jsonc"   config.jsonc
+link "$cfg/qt6ct/colors" "theme-$mode.conf"  theme.conf
 # hyprland.lua, nvim and fish read $state directly
+
+# Set key=value in [section] of an ini file, adding either if missing. Rewrites in
+# place (same inode) so apps watching the file still see the change.
+set_ini() { # file section key value
+    [ -f "$1" ] || : > "$1"
+    tmp=$(mktemp)
+    awk -v sec="[$2]" -v key="$3" -v val="$4" '
+        function flush() { for (; blank > 0; blank--) print "" }
+        /^[[:space:]]*$/ { blank++; next }   # hold blank lines so new keys stay in their section
+        $0 == sec { flush(); insec = 1; seen = 1; print; next }
+        /^\[/ { if (insec && !done) { print key "=" val; done = 1 } insec = 0; flush(); print; next }
+        insec && index($0, key "=") == 1 { flush(); if (!done) print key "=" val; done = 1; next }
+        { flush(); print }
+        END {
+            if (!seen) { if (NR) print ""; print sec }
+            if (!done) print key "=" val
+            flush()
+        }
+    ' "$1" > "$tmp" && cat "$tmp" > "$1"
+    rm -f "$tmp"
+}
+
+# Copy the [Colors:*] and [ColorEffects:*] groups of a KDE color scheme into an
+# ini file, replacing those keys and keeping everything else. Same inode, as above.
+merge_ini() { # target source
+    [ -f "$1" ] || : > "$1"
+    tmp=$(mktemp)
+    awk '
+        function flush() { for (; blank > 0; blank--) print "" }
+        function finish(   k) {   # add keys of the section we are leaving that were not seen
+            if (cur in want) for (k in val) if (index(k, cur SUBSEP) == 1 && !(k in done)) {
+                print substr(k, length(cur SUBSEP) + 1) "=" val[k]; done[k] = 1
+            }
+        }
+        NR == FNR {   # source: remember wanted sections and their keys
+            if (/^\[/) { sec = $0; take = (sec ~ /^\[(Colors|ColorEffects):/); if (take) { want[sec] = 1; order[++n] = sec } next }
+            if (take && (i = index($0, "=")) > 1) val[sec SUBSEP substr($0, 1, i - 1)] = substr($0, i + 1)
+            next
+        }
+        /^[[:space:]]*$/ { blank++; next }
+        /^\[/ { finish(); flush(); cur = $0; seen[cur] = 1; print; next }
+        (cur in want) && (i = index($0, "=")) > 1 && ((cur SUBSEP substr($0, 1, i - 1)) in val) {
+            k = cur SUBSEP substr($0, 1, i - 1); flush(); print substr($0, 1, i) val[k]; done[k] = 1; next
+        }
+        { flush(); print }
+        END {
+            finish(); flush()
+            for (j = 1; j <= n; j++) if (!(order[j] in seen)) {
+                if (FNR > 0 || j > 1) print ""
+                print order[j]; cur = order[j]; finish()
+            }
+        }
+    ' "$2" "$1" > "$tmp" && cat "$tmp" > "$1"
+    rm -f "$tmp"
+}
+
+# Qt apps (Dolphin, ...) through qt6ct: palette + matching icon set.
+# Only these keys are touched; fonts/style in qt6ct.conf stay yours.
+if [ "$mode" = dark ]; then icons=breeze-dark; else icons=breeze; fi
+if [ -e "$cfg/qt6ct/colors/theme.conf" ]; then
+    set_ini "$cfg/qt6ct/qt6ct.conf" Appearance custom_palette true
+    set_ini "$cfg/qt6ct/qt6ct.conf" Appearance color_scheme_path "$cfg/qt6ct/colors/theme.conf"
+    set_ini "$cfg/qt6ct/qt6ct.conf" Appearance icon_theme "$icons"
+fi
+# KDE apps (Dolphin, ...) take most colors and the icon theme from kdeglobals,
+# not qt6ct, so copy the generated KDE color scheme's groups in as well.
+if [ "$mode" = dark ]; then scheme=ThemeDark; else scheme=ThemeLight; fi
+colors="${XDG_DATA_HOME:-$HOME/.local/share}/color-schemes/$scheme.colors"
+if [ -f "$colors" ]; then
+    merge_ini "$cfg/kdeglobals" "$colors"
+    set_ini "$cfg/kdeglobals" General ColorScheme "$scheme"
+fi
+set_ini "$cfg/kdeglobals" Icons Theme "$icons"
 
 # GTK apps and anything that follows the portal color-scheme (Firefox, Electron, ...)
 if command -v gsettings >/dev/null; then
@@ -53,6 +127,8 @@ fi
 # Tell running apps; each step is a no-op when the app isn't running
 pkill -SIGUSR2 -x waybar 2>/dev/null || true             # waybar: reload style
 pkill -USR1 -x nvim 2>/dev/null || true                  # nvim: Signal autocmd in colorscheme.lua
+# KDE apps: the "palette changed" broadcast Plasma sends after switching color schemes
+dbus-send --session --type=signal /KGlobalSettings org.kde.KGlobalSettings.notifyChange int32:0 int32:0 2>/dev/null || true
 if [ -e "$cfg/alacritty/alacritty.toml" ]; then touch "$cfg/alacritty/alacritty.toml"; fi   # nudge live reload
 if [ -n "${HYPRLAND_INSTANCE_SIGNATURE:-}" ]; then
     hyprctl reload >/dev/null || true                    # borders/shadow
