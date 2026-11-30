@@ -56,12 +56,6 @@ hl.env("ELECTRON_OZONE_PLATFORM_HINT", "auto")
 hl.env("QT_QPA_PLATFORMTHEME",         "qt6ct")
 hl.env("HYPRSHOT_DIR", home .. "/Pictures/screenshots/")
 
--- Proxy settings for work (uncomment if needed):
--- hl.env("http_proxy",  "http://http-proxy.helmholtz-berlin.de:3128")
--- hl.env("https_proxy", "http://http-proxy.helmholtz-berlin.de:3128")
--- hl.env("HTTP_PROXY",  "http://http-proxy.helmholtz-berlin.de:3128")
--- hl.env("HTTPS_PROXY", "http://http-proxy.helmholtz-berlin.de:3128")
-
 -----------------------
 ---- LOOK AND FEEL ----
 -----------------------
@@ -175,6 +169,7 @@ hl.config({
         kb_model   = "",
         kb_options = "grp:win_space_toggle, caps:escape",
         kb_rules   = "",
+        numlock_by_default = true,
         follow_mouse  = 1,
         sensitivity   = 0,
         accel_profile = "flat",
