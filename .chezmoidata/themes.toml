@@ -21,8 +21,8 @@ bar_bg          = "transparent"
 inactive_border = "rgba(595959aa)"
 shadow          = "rgba(1a1a1aee)"
 selection       = "#23343b"   # grey with a hint of the cyan accent
-# Terminal see-through + compositor blur (Hyprland blurs anything translucent)
-term_opacity    = 0.9
+# Terminal opaque; Hyprland still blurs anything translucent (unfocused windows, bar)
+term_opacity    = 1.0
 blur            = true
 blur_size       = 5
 blur_passes     = 2
@@ -67,8 +67,8 @@ bar_bg          = "rgba(251, 246, 242, 0.85)"
 inactive_border = "rgba(d8c8d2aa)"
 shadow          = "rgba(4b3f5533)"
 selection       = "#ead7e1"
-# The blossom wallpaper is busy: a moderate blur behind the terminal keeps text readable
-term_opacity    = 0.9
+# The blossom wallpaper is busy: a moderate blur behind translucent windows keeps text readable
+term_opacity    = 1.0
 blur            = true
 blur_size       = 5
 blur_passes     = 2

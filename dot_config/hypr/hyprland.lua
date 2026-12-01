@@ -92,6 +92,7 @@ hl.config({
         rounding       = 3,
         rounding_power = 2,
         active_opacity   = 1.0,
+        inactive_opacity = 0.9,   -- unfocused windows fade slightly (multiplies with app opacity)
         shadow = {
             enabled      = true,
             range        = 4,
@@ -122,7 +123,6 @@ hl.curve("quick",          { type = "bezier", points = { {0.15, 0},    {0.1, 1} 
 -- Animations
 hl.animation({ leaf = "global",        enabled = true, speed = 10,   bezier = "default"      })
 hl.animation({ leaf = "border",        enabled = true, speed = 5.39, bezier = "easeOutQuint" })
-hl.animation({ leaf = "borderangle",   enabled = true, speed = 8,    bezier = "easeInOutCubic", style = "once" }) -- gradient sweeps once when a window gains focus
 hl.animation({ leaf = "windows",       enabled = true, speed = 4.79, bezier = "easeOutQuint" })
 hl.animation({ leaf = "windowsIn",     enabled = true, speed = 4.1,  bezier = "easeOutQuint", style = "popin 87%" })
 hl.animation({ leaf = "windowsOut",    enabled = true, speed = 1.49, bezier = "linear",       style = "popin 87%" })

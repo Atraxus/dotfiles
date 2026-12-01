@@ -21,6 +21,8 @@ return {
     lazy = false,
     opts = {
       background = { light = "latte", dark = "mocha" },
+      -- Show the terminal's own background (the theme palette) instead of catppuccin's
+      transparent_background = true,
     },
     config = function(_, opts)
       require("catppuccin").setup(opts)
