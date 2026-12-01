@@ -44,6 +44,7 @@ NATIVE=(
     ttf-jetbrains-mono ttf-jetbrains-mono-nerd
     ttf-dejavu ttf-dejavu-nerd
     adobe-source-code-pro-fonts adobe-source-sans-fonts adobe-source-serif-fonts
+    ttf-liberation ttf-carlito ttf-caladea ttf-croscore
 
     # Sync
     syncthing
