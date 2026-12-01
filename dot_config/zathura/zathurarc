@@ -1,0 +1,4 @@
+# colors -> colors-{dark,light}, switched by `theme` (applies to newly opened windows)
+include colors
+
+set selection-clipboard clipboard

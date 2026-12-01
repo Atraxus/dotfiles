@@ -1,0 +1,7 @@
+/* Since GTK 4.24, GTK asks the compositor for background blur itself
+   (ext-background-effect-v1), and Hyprland only blurs GTK 4 windows that
+   request it. Request it for every window so zathura & co. blur like other
+   apps; the strength still comes from Hyprland's decoration:blur. */
+window {
+    backdrop-filter: blur(20px);
+}

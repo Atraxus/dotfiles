@@ -40,6 +40,7 @@ link "$cfg/wofi"      "style-$mode.css"      style.css
 link "$cfg/wlogout"   "style-$mode.css"      style.css
 link "$cfg/fastfetch" "config-$mode.jsonc"   config.jsonc
 link "$cfg/qt6ct/colors" "theme-$mode.conf"  theme.conf
+link "$cfg/zathura"   "colors-$mode"         colors
 # hyprland.lua, nvim and fish read $state directly
 
 # Set key=value in [section] of an ini file, adding either if missing. Rewrites in
