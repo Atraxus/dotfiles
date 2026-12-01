@@ -76,9 +76,9 @@ local colors = dofile(home .. "/.config/hypr/colors-" .. theme_mode .. ".lua")
 -- https://wiki.hypr.land/Configuring/Basics/Variables/
 hl.config({
     general = {
-        gaps_in  = 0,
-        gaps_out = 0,
-        border_size = 2,
+        gaps_in  = 3,
+        gaps_out = 6,
+        border_size = 3,
         col = {
             active_border   = { colors = colors.active_border, angle = 45 },
             inactive_border = colors.inactive_border,
@@ -122,6 +122,7 @@ hl.curve("quick",          { type = "bezier", points = { {0.15, 0},    {0.1, 1} 
 -- Animations
 hl.animation({ leaf = "global",        enabled = true, speed = 10,   bezier = "default"      })
 hl.animation({ leaf = "border",        enabled = true, speed = 5.39, bezier = "easeOutQuint" })
+hl.animation({ leaf = "borderangle",   enabled = true, speed = 8,    bezier = "easeInOutCubic", style = "once" }) -- gradient sweeps once when a window gains focus
 hl.animation({ leaf = "windows",       enabled = true, speed = 4.79, bezier = "easeOutQuint" })
 hl.animation({ leaf = "windowsIn",     enabled = true, speed = 4.1,  bezier = "easeOutQuint", style = "popin 87%" })
 hl.animation({ leaf = "windowsOut",    enabled = true, speed = 1.49, bezier = "linear",       style = "popin 87%" })
